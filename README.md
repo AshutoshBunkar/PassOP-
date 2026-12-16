@@ -1,196 +1,81 @@
-#  PassOP — Secure Password Manager
+# PassOP
 
-PassOP is a modern, secure **Password Manager Web Application** built using **React, Express.js, Auth0, and MongoDB Atlas**.
+A React password manager with Auth0 sign-in, a separate master password and a MongoDB vault. Users can add, reveal, copy, edit and delete entries.
 
-It follows a **zero-knowledge-style encryption model**, where sensitive data is encrypted on the client side before being stored in the database.
+[Local setup](#local-setup) · [Vault behavior](#vault-behavior) · [API reference](#api-reference)
 
----
+## How the vault works
 
-##  Key Features
+1. [React](src/main.jsx) signs the user in through Auth0 and requests an access token for the configured API audience.
+2. [Express](server.js) validates the token and uses the Auth0 subject to scope vault operations.
+3. The client derives a key using PBKDF2 and a per-user salt, then encrypts password values with AES before saving them.
+4. The server receives the master password during setup and verification. It stores a bcrypt hash for comparison. This design requires trust in the server.
 
-###  Authentication & Security
-- Secure login using Auth0
-- JWT-based API authentication
-- Brute-force protection
-- Account lockout system
+Use synthetic credentials when evaluating the project. Keep the MongoDB connection string on the server.
 
-###  Encryption System
-- Client-side AES encryption
-- PBKDF2 key derivation
-- Per-user cryptographic salt
-- Zero-knowledge inspired model
+## Local setup
 
-###  Master Password System
-- First-time setup
-- Secure verification
-- Change password with re-encryption
-- Vault reset option
-
-###  Vault Management
-- Add, edit, delete credentials
-- Copy to clipboard
-- Show / Hide passwords
-- User-isolated vault
-
----
-
-##  Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| Frontend | React, Vite, Tailwind CSS |
-| Backend | Express.js (Node.js) |
-| Auth | Auth0 |
-| Database | MongoDB Atlas |
-| Crypto | CryptoJS, bcryptjs |
-| JWT | jose |
-| Version Control | Git & GitHub |
-
----
-
-##  Project Architecture
-
-```
-Frontend (React + Vite)
-       ↓
-Express.js Server (API)
-       ↓
-MongoDB Atlas
-```
-
----
-
-##  Folder Structure
-
-```
-├── server.js          # Express backend (all API routes)
-├── src/
-│   ├── components/    # React components
-│   ├── pages/         # React pages
-│   └── utils/         # Client-side crypto
-├── public/            # Static assets & icons
-├── index.html         # Vite entry
-├── vite.config.js     # Vite config (with dev proxy)
-├── package.json
-└── .env               # Environment variables
-```
-
----
-
-##  Environment Variables
-
-Create a `.env` file in root:
-
-```env
-MONGO_URI=your_mongodb_uri
-DB_NAME=your_database
-
-AUTH0_DOMAIN=your_auth0_domain
-AUTH0_AUDIENCE=your_auth0_audience
-
-VITE_AUTH0_DOMAIN=your_auth0_domain
-VITE_AUTH0_CLIENT_ID=your_auth0_client_id
-VITE_AUTH0_AUDIENCE=your_auth0_audience
-```
-
----
-
-##  Installation & Setup
-
-### 1. Clone Repository
+Install Node.js and npm. Prepare a MongoDB database, an Auth0 single-page application and an Auth0 API.
 
 ```bash
 git clone https://github.com/AshutoshBunkar/PassOP-.git
 cd PassOP-
-```
-
-### 2. Install Dependencies
-
-```bash
 npm install
 ```
 
-### 3. Setup Environment
+### Configure Auth0 and MongoDB
 
-Create `.env` file with the variables listed above.
+Allow `http://localhost:5173` in the Auth0 application's callback URLs, logout URLs and web origins. For a local production build, also allow `http://localhost:3000`.
 
-### 4. Run in Development
+Create `.env` in the repository root. Replace the sample values. Use the same domain and API identifier on both sides, and enter the domain without the URL scheme.
 
-Open **two terminals**:
-
-```bash
-# Terminal 1 — Backend
-node server.js
-
-# Terminal 2 — Frontend
-npm run dev
+```dotenv
+MONGO_URI=your_mongodb_uri
+DB_NAME=passop_dev
+AUTH0_DOMAIN=your-tenant.auth0.com
+AUTH0_AUDIENCE=https://passop-api
+VITE_AUTH0_DOMAIN=your-tenant.auth0.com
+VITE_AUTH0_CLIENT_ID=your_spa_client_id
+VITE_AUTH0_AUDIENCE=https://passop-api
 ```
 
-The frontend runs on `http://localhost:5173` and proxies API calls to the Express server on port `3000`.
+Vite exposes `VITE_*` settings to the browser. Keep secrets out of those variables and leave `.env` untracked.
 
-### 5. Run in Production
+### Start the app
 
-```bash
-# Build frontend
-npm run build
+| Terminal | Command | Purpose |
+| --- | --- | --- |
+| 1 | `npm run server` | Start Express on port 3000. |
+| 2 | `npm run dev` | Start [Vite](http://localhost:5173) with the [API proxy](vite.config.js). |
 
-# Start server (serves both API + frontend)
-node server.js
-```
+To preview a production build, stop both processes, run `npm run build`, then `npm run server`. Open [the Express app](http://localhost:3000).
 
-Visit `http://localhost:3000`
+## Vault behavior
 
----
+- **First sign-in** — Set a test master password and save a fictional entry. Sign out, return and unlock the vault to check persistence.
+- **Verification** — Repeated failed attempts trigger a temporary lockout.
+- **Change** — Verify the old password and check that the sample entry still opens after the change.
+- **Reset** — Resetting deletes the user's saved entries. Use a disposable account to test this flow.
 
-##  API Endpoints
+## API reference
 
-### Master Password
+All paths below use the `/api` prefix. See [server.js](server.js) for request handling.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/master/status | Status |
-| POST | /api/master/set | Set |
-| POST | /api/master/verify | Verify |
-| POST | /api/master/change | Change |
-| POST | /api/master/reset | Reset |
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/users` | User information |
+| GET | `/master/status` | Check master password setup |
+| POST | `/master/set` | Create the master password |
+| POST | `/master/verify` | Check the supplied password |
+| POST | `/master/change` | Replace the master password |
+| POST | `/master/reset` | Reset the vault and remove entries |
+| GET, POST | `/passwords` | List or create entries |
+| PUT, DELETE | `/passwords/:id` | Update or remove one entry |
 
-### Users
+## Author
 
-| Method | Endpoint |
-|--------|----------|
-| GET | /api/users |
+[Ashutosh Bunkar](https://github.com/AshutoshBunkar)
 
-### Passwords
-
-| Method | Endpoint |
-|--------|----------|
-| GET | /api/passwords |
-| POST | /api/passwords |
-| PUT | /api/passwords/:id |
-| DELETE | /api/passwords/:id |
-
----
-
-##  Security Model
-
-- Master password never stored (only bcrypt hash)
-- Client-side AES encryption before sending to server
-- Per-user PBKDF2 key derivation
-- Per-user isolation via Auth0 `sub` claim
-- JWT protected APIs
-- Brute-force prevention with account lockout
-
----
-
-##  Author
-
-Ashutosh  
-Engineering Student | Full-Stack Developer
-
-GitHub: https://github.com/AshutoshBunkar
-
----
-
-##  License
+## License
 
 MIT License
