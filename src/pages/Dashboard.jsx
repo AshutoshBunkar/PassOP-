@@ -216,7 +216,7 @@ const Dashboard = () => {
   if (masterExists === null) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-600 text-lg animate-pulse">Loading...</p>
+        <p className="muted text-lg animate-pulse">Loading...</p>
       </div>
     );
   }
@@ -273,13 +273,8 @@ const Dashboard = () => {
       {vaultKey && (
         <>
           {" "}
-          <Navbar onChangeMaster={() => setShowChange(true)} />
-          <div
-            className="min-h-screen bg-green-50 
-    bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),
-    linear-gradient(to_bottom,#8080800a_1px,transparent_1px)]
-    bg-[size:14px_24px]"
-          >
+          <Navbar onLock={() => setVaultKey(null)} onChangeMaster={() => setShowChange(true)} />
+          <div className="min-h-screen meadow">
             <Manager vaultKey={vaultKey} />
           </div>
         </>

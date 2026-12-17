@@ -111,13 +111,13 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
     <>
       {/* RESET MODAL */}
       {showReset ? (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded-xl w-80 shadow-xl">
+        <div className="fixed inset-0 grove flex items-center justify-center z-50">
+          <div className="paper p-6 w-80">
             <h3 className="font-bold text-lg text-center mb-3">
               ⚠️ Reset Vault
             </h3>
 
-            <p className="text-sm text-gray-700 mb-4 text-center">
+            <p className="text-sm muted mb-4 text-center">
               This will permanently delete all saved passwords. This action
               cannot be undone.
             </p>
@@ -125,7 +125,7 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
             <div className="flex gap-2">
               <button
                 onClick={() => setShowReset(false)}
-                className="w-1/2 bg-gray-400 text-white py-2 rounded"
+                className="w-1/2 outline-action py-2"
               >
                 Cancel
               </button>
@@ -140,7 +140,7 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
                   setShowReset(false);
                   setIsLocked(false);
                 }}
-                className="w-1/2 bg-red-600 text-white py-2 rounded"
+                className="w-1/2 destructive py-2"
               >
                 Reset
               </button>
@@ -149,10 +149,10 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
         </div>
       ) : (
         /* UNLOCK MODAL */
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 backdrop-blur-sm">
+        <div className="fixed inset-0 grove flex items-center justify-center z-50 backdrop-blur-sm">
           <form
             onSubmit={handleSubmit}
-            className="bg-white p-6 rounded-xl w-80 shadow-2xl"
+            className="paper p-6 w-80"
           >
             <h2 className="text-xl font-bold mb-4 text-center">
               {isSetup ? "🆕 Set Master Password" : "🔐 Unlock Vault"}
@@ -160,19 +160,19 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
 
             {/* Error */}
             {error && (
-              <p className="text-red-600 text-sm mb-2 text-center">{error}</p>
+              <p className="danger text-sm mb-2 text-center">{error}</p>
             )}
 
             {/* Attempts */}
             {remaining !== null && !isLocked && (
-              <p className="text-yellow-600 text-xs mb-2 text-center">
+              <p className="warning text-xs mb-2 text-center">
                 Attempts left: {remaining}
               </p>
             )}
 
             {/* Timer */}
             {lockedTime && (
-              <p className="text-orange-500 text-xs mb-2 text-center">
+              <p className="warning text-xs mb-2 text-center">
                 Try again in {lockedTime.minutes}m {lockedTime.seconds}s
               </p>
             )}
@@ -180,12 +180,12 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
             {/* Input */}
             <input
               type="password"
-              value={masterPassword}
+              aria-label={isSetup ? "Create Master Password" : "Enter Master Password"} value={masterPassword}
               onChange={(e) => setMasterPassword(e.target.value)}
               placeholder={
                 isSetup ? "Create Master Password" : "Enter Master Password"
               }
-              className="border p-2 w-full rounded mb-4 focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="field w-full mb-4"
               autoFocus
               disabled={loading || isLocked}
             />
@@ -194,22 +194,15 @@ export default function UnlockModal({ onUnlock, onReset , isSetup = false }) {
             <button
               type="submit"
               disabled={loading || isLocked}
-              className={`w-full py-2 rounded font-medium transition ${
-                isLocked
-                  ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-green-600 hover:bg-green-700 text-white"
-              }`}
+              className="primary w-full py-2"
             >
               {loading ? "Checking..." : isLocked ? "Locked" : "Unlock"}
             </button>
 
             {/* Reset Link */}
-            <p
-              onClick={() => setShowReset(true)}
-              className="mt-3 text-xs text-center text-blue-600 cursor-pointer hover:underline"
-            >
-              {!isSetup && <span>Forgot master password?</span>}
-            </p>
+            {!isSetup && (
+              <button type="button" className="mt-3 text-xs w-full accent hover:underline" onClick={() => setShowReset(true)}>Forgot master password?</button>
+            )}
           </form>
         </div>
       )}

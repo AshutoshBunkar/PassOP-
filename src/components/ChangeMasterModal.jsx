@@ -50,48 +50,48 @@ export default function ChangeMasterModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+    <div className="fixed inset-0 shade flex items-center justify-center z-50">
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 rounded-xl w-80 shadow-xl"
+        className="paper p-6 w-80"
       >
 
         {error && (
-          <p className="text-red-600 text-sm mb-2 text-center">
+          <p className="danger text-sm mb-2 text-center">
             {error}
           </p>
         )}
 
         <input
           type="password"
-          placeholder="Old Password"
+          aria-label="Old Password" placeholder="Old Password"
           value={oldPass}
           onChange={(e) => setOldPass(e.target.value)}
-          className="border p-2 w-full rounded mb-2"
+          className="field w-full mb-2"
         />
 
         <input
           type="password"
-          placeholder="New Password"
+          aria-label="New Password" placeholder="New Password"
           value={newPass}
           onChange={(e) => setNewPass(e.target.value)}
-          className="border p-2 w-full rounded mb-2"
+          className="field w-full mb-2"
         />
 
         <input
           type="password"
-          placeholder="Confirm New Password"
+          aria-label="Confirm New Password" placeholder="Confirm New Password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          className="border p-2 w-full rounded mb-4"
+          className="field w-full mb-4"
         />
 
         <div className="flex gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="w-1/2 bg-gray-400 text-white py-2 rounded"
+            className="w-1/2 outline-action py-2"
           >
             Cancel
           </button>
@@ -99,7 +99,7 @@ export default function ChangeMasterModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-1/2 bg-green-600 text-white py-2 rounded"
+            className="w-1/2 primary py-2"
           >
             {loading ? "Updating..." : "Update"}
           </button>

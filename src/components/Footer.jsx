@@ -2,25 +2,25 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-800 text-slate-200 w-full border-t border-slate-700">
+    <footer className="earth w-full">
       <div className="flex flex-col items-center justify-center py-6 gap-2 text-sm">
         
-        <div className="logo font-bold text-2xl">
-          <span className="text-green-500">&lt;</span>
+        <div className="brand text-2xl">
+          <span className="accent">&lt;</span>
           <span>Pass</span>
-          <span className="text-green-500">OP/&gt;</span>
+          <span className="accent">OP/&gt;</span>
         </div>
 
         
-        <p className="text-slate-400">Simple • Secure • Demo</p>
+        <p className="muted">Simple • Secure • Demo</p>
 
         
         <div className="flex items-center">
-          <span>Built by Ashutosh</span>
+          <span><a href="https://github.com/AshutoshBunkar">Built by Ashutosh</a></span>
         </div>
 
         
-        <p className="text-slate-500 text-xs">
+        <p className="muted text-xs">
           © {new Date().getFullYear()} All rights reserved
         </p>
       </div>

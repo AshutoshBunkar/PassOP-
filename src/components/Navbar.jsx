@@ -1,80 +1,28 @@
-import React from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 
-const Navbar = ({ onChangeMaster }) => {
-  const { user, isAuthenticated, logout } = useAuth0();
-
+export default function Navbar({ onChangeMaster, onLock }) {
+  const { user, logout } = useAuth0();
+  const name = user?.name || user?.nickname || user?.email || "Account";
   return (
-    <nav className="bg-slate-800 text-white">
-      <div className="mycontainer  min-w-full flex flex-col sm:flex-row sm:justify-between sm:items-center px-4 sm:px-5 py-3 sm:py-4 min-h-[56px]">
-        <div className="logo font-bold text-white text-xl sm:text-2xl mb-2 sm:mb-0">
-          <span className="text-green-500">&lt;</span>
-          <span className="ps">Pass</span>
-          <span className="text-green-500">OP/&gt;</span>
-        </div>
-
-        {/* Right Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center w-full sm:w-auto gap-2 sm:gap-4">
-          <div className="flex  items-center justify-center sm:justify-start gap-3 sm:gap-4 sm:ml-auto">
-            {isAuthenticated && user && (
-              <span className="text-xs sm:text-sm md:text-base font-semibold bg-gradient-to-r from-gray-300 to-green-300 bg-clip-text text-transparent text-center">
-                Welcome, {user?.name?.split("@")[0]}
-              </span>
-            )}
-
-    
-            <a
-              href="https://github.com/AshutoshBunkar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="  ring-teal-600 inline-flex items-center bg-green-700 text-white rounded-full ring-2 hover:bg-green-800 transition text-xs sm:text-sm"
-            >
-              <img
-                className="invert w-6 sm:w-7 p-1"
-                src="/icons/github.svg"
-                alt="GitHub"
-              />
-
-              <span className="font-bold px-2 ">GitHub</span>
-            </a>
-              
+    <nav className="canopy">
+      <div className="max-w-6xl mx-auto px-4 flex items-center gap-4 h-16 text-sm">
+        <strong className="brand mr-auto text-xl">Pass<span className="accent">OP</span></strong>
+        <button className="lock-action" onClick={onLock}>Lock vault</button>
+        <details className="relative" onBlur={e => {
+          if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+        }}>
+          <summary className="cursor-pointer pill px-3 py-2">Profile</summary>
+          <div className="absolute right-0 top-12 w-72 max-w-[90vw] paper p-5 z-10 grid gap-3 break-words">
+            <strong className="text-lg">{name}</strong>
+            <div>{user?.email || "Email unavailable"}
+              <p className="text-xs">{user?.email_verified === true ? "Verified email" : user?.email_verified === false ? "Email unverified" : "Verification unknown"}</p>
+            </div>
+            <p className="border-t pt-3">Vault locks 30 minutes after unlock.</p>
+            <button className="text-left accent font-semibold" onClick={onChangeMaster}>Change master password</button>
+            <button className="text-left danger" onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}>Sign out</button>
           </div>
-
-            <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-4 sm:ml-auto"> 
-          <button
-            onClick={onChangeMaster}
-            className="px-2 py-1 inline-flex bg-blue-800 items-center text-white rounded-full ring-2 ring-blue-600 hover:bg-blue-900 transition text-xs sm:text-sm"
-          >
-            Change Master 
-          </button>
-          </div>
-
-          {/* Logout */}
-          {isAuthenticated && user && (
-            <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-4 sm:ml-auto">
-            <button
-              onClick={() =>
-                logout({
-                  logoutParams: {
-                    returnTo: window.location.origin,
-                  },
-                })
-              }
-              className=" w-20 sm:w-auto sm:ml-full  px-3 py-1 rounded-full
-                     text-xs sm:text-sm font-medium text-white ring-2 ring-red-500
-                     bg-gradient-to-r from-red-600 to-red-800
-                     hover:from-red-700 hover:to-red-900
-                     shadow-md hover:shadow-lg
-                     transition-all duration-200"
-            >
-              Logout
-            </button>
-              </div>
-          )}
-        </div>
+        </details>
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

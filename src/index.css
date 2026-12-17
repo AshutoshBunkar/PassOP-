@@ -1,10 +1,140 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
 
-@layer components {
-  .mycontainer {
-    @apply container px-40 py-16 mx-auto ;
+:root {
+  --forest: #228B22;
+  --bark: #8B4513;
+  --sky: #87CEEB;
+  --linen: #F5F5DC;
+  --olive: #6B8E23;
+  --goldenrod: #DAA520;
+  --leaf-ink: #14532D;
+  --leaf-text: #166534;
+  --paper: #fffef5;
+  --line: #d5dfc5;
+}
+
+body {
+  color: var(--leaf-text);
+  background: var(--linen);
+  font-family: system-ui, sans-serif;
+}
+
+h1, h2, h3, .brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--leaf-ink);
+}
+.brand { letter-spacing: -.035em; }
+.sign-in .brand { font-size: 2.3rem; }
+.accent { color: var(--leaf-text); }
+.muted, .field::placeholder { color: #485e47; opacity: 1; }
+.warning { color: var(--bark); }
+.danger { color: #982f24; }
+
+.grove {
+  background: url("/sprig.svg") left top / min(25vw, 36vh, 350px) auto no-repeat,
+    url("/meadow.svg") center bottom / 100% min(31vh, 28vw) no-repeat,
+    linear-gradient(172deg, #e1f2ec, var(--linen) 58%, #f9efd0);
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--leaf-ink);
+  border-radius: 24px;
+  box-shadow: 0 22px 56px -22px #24492142, 0 4px 12px #5a49130a;
+}
+.sign-in { border-radius: 16px 24px 16px 24px; }
+.shade, dialog::backdrop { background: rgb(13 49 31 / 58%); }
+.canopy {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--leaf-ink);
+}
+.canopy .brand::before, .vault h1::after {
+  content: "";
+  display: inline-block;
+  width: .78em;
+  height: .95em;
+  margin-right: .38em;
+  border-radius: 90% 10% 85% 15%;
+  background: linear-gradient(50deg, var(--olive) 46%, var(--linen) 47% 51%, var(--forest) 52%);
+}
+.vault h1::after {
+  width: .28em;
+  height: .28em;
+  margin-left: .3em;
+  border-radius: 50%;
+  background: var(--goldenrod);
+}
+.meadow {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40C240 0 480 80 720 40S1200 0 1440 40V80H0Z' fill='%23e1eaca'/%3E%3C/svg%3E") center bottom / 100% 4rem no-repeat, var(--linen);
+}
+.earth { background: #e1eaca; }
+.toolbar, .track { background: #edf2dd; }
+.progress {background: var(--forest); }
+.entry { border-color: var(--line); }
+.entry:hover, .entry:focus-within { background: #f5f8eb; }
+.field {
+  background: white;
+  border: 1px solid #71866b;
+  border-radius: 16px;
+  padding: .625rem .85rem;
+  color: var(--leaf-ink);
+}
+.primary, .pill, .outline-action, .destructive {
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.primary {
+  background: var(--leaf-text);
+  color: white;
+  padding: .75rem 1rem;
+  box-shadow: 0 7px 18px #16653426;
+}
+.sign-in .primary {
+  background: var(--forest);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.pill, .outline-action {
+  background: #e2efd6;
+  color: var(--leaf-ink);
+  box-shadow: inset 0 0 0 1px #67825a;
+}
+.outline-action { background: transparent; }
+.destructive { background: #982f24; color: white; }
+.primary:enabled:hover, .pill:hover, .outline-action:hover {
+  color: white;
+  background: var(--leaf-ink);
+}
+.destructive:hover { background: #78251e; }
+button:disabled, .field:disabled {
+  background: #edeedc;
+  color: #45583d;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+a:hover, .lock-action:hover, .entry button:not(.pill):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--leaf-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.Toastify__close-button:focus-visible { outline: 3px solid var(--sky); }
+@media (prefers-reduced-motion: reduce) {
+  .Toastify__progress-bar { opacity: 0 !important; }
+  .animate-pulse, .Toastify__toast {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  button, summary, .progress {
+    transition: none !important;
   }
 }
